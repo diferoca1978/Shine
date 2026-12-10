@@ -435,7 +435,7 @@
     },
     {
       "id": "remove-email-e2e-test",
-      "status": "in_progress",
+      "status": "done",
       "builders": [],
       "source": "Repo owner's request of 2026-11-24: create a branch and remove everything related to the Playwright email-sending test, which has not worked for a long time. Evidence gathered that day: the scheduled workflow `sending-email-test` fails on every run listed (6 of 6, 2026-11-07 to 2026-11-22); it installs with `npm ci`, but the repo only has pnpm-lock.yaml.",
       "acceptance": [
