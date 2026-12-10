@@ -72,8 +72,8 @@ a silent step before marking something done.
   collections.
 - **Astro Actions + Resend** — `src/actions/contact/getContact.ts` is a
   server Action (Zod-validated, Spanish error messages) that sends the
-  contact-form email via Resend. Requires `RESEND_API_KEY` and
-  `EMAIL_CONTACT` env vars. **This is real infrastructure the base
+  contact-form email via Resend. Requires `RESEND_API_KEY`,
+  `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` (see § Contact forms). **This is real infrastructure the base
   astro-harness scaffold does not ship with — do not remove it or treat it
   as a scaffold placeholder.**
 - **Content collections** (`src/content.config.ts`, `astro:content` glob
@@ -255,7 +255,7 @@ Tailwind 4 Vite plugin, not PostCSS.
 | FAQs                                           | `src/config/faqs.ts`                                                                                                                                                                             |
 | Author / credentials                           | `src/config/authors.ts`                                                                                                                                                                          |
 | Animation strategy                             | **GSAP, fixed for this client** — `gsap` stays in `package.json`, all 6 `gsap-*` skills stay installed in `.claude/skills/`. Do not switch to vanilla without an explicit client decision (see "Evolving the scaffold"). |
-| Contact form / email                           | `src/actions/contact/getContact.ts` (Astro Action) + Resend env vars (`RESEND_API_KEY`, `EMAIL_CONTACT`)                                                                                        |
+| Contact form / email                           | `src/actions/contact/getContact.ts` (Astro Action) + Resend env vars (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`) · `src/lib/contact/security.ts`                                                                                        |
 | Navigation                                     | `src/utils/navigation.ts` holds the link data (`navBarLinksConst`), consumed by `src/components/global/Navbar.astro` and `Footer.astro`                                                         |
 | `lang` / locale                                | `src/layouts/MainLayout.astro` (`<html lang="es-CO">`) — final, do not change                                                                                                                    |
 | Pages                                          | `src/pages/*.astro` + `src/pages/servicios/`, `src/pages/blog/`                                                                                                                                  |
@@ -454,6 +454,25 @@ Delegation is **not free**: every subagent starts cold and re-derives context
 - CSS/Tailwind motion must degrade with the `motion-reduce:` variant.
 - Exactly one `<h1>` per page (it is the page's primary entity/keyword).
 - Ensure keyboard access for all interactive controls.
+
+## Contact forms
+
+1. Recipient and sender addresses come only from environment variables, with no default
+   in code: `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` (a full address), declared in
+   `astro:env` and set in Netlify before the deploy. If one is missing, sending fails
+   with a visible error. The shared checks live in `src/lib/contact/security.ts`, a
+   byte-for-byte copy of harness-tools `skills/nuevo-cliente/templates/contact/contact-security.ts`:
+   never edit the copy, change the template and re-copy.
+2. Each client has its own email API key (Resend). Keys are never shared.
+3. The form has a honeypot field. The server silently discards any submission that
+   fills it.
+4. The server validates every field for length and format, the phone included.
+5. Escape all visitor input before inserting it into the email HTML.
+6. Never send email to the address the visitor typed. Use it only as `replyTo`.
+7. If sending fails, the visitor sees an error, never a success message. The error is a
+   generic message with the site's contact email, never the email provider's error text
+   (that goes only to the server log).
+8. Add Cloudflare Turnstile only once real spam appears.
 
 ---
 
