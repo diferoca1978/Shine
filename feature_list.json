@@ -449,7 +449,7 @@
     },
     {
       "id": "secure-contact-form",
-      "status": "in_progress",
+      "status": "done",
       "builders": [],
       "source": "harness-tools spec ~/scripts/specs/01-secure-contact-forms.md (Status: Approved), Implementation plan step 4 — Shine is the pilot. Recipient and sender keep today's hard-coded values, now from env vars: CONTACT_TO_EMAIL=rocio.shineagencia@gmail.com, CONTACT_FROM_EMAIL=noreply@shineagencia.com (set by the repo owner in Netlify, Builds + Functions). Generic error text: exploenergy src/components/ui/form/ContactForm.astro:8, with Shine's own COMPANY_INFO email.",
       "acceptance": [
