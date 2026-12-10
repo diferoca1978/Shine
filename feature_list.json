@@ -435,7 +435,7 @@
     },
     {
       "id": "remove-email-e2e-test",
-      "status": "in_progress",
+      "status": "done",
       "builders": [],
       "source": "Repo owner's request of 2026-11-24: create a branch and remove everything related to the Playwright email-sending test, which has not worked for a long time. Evidence gathered that day: the scheduled workflow `sending-email-test` fails on every run listed (6 of 6, 2026-11-07 to 2026-11-22); it installs with `npm ci`, but the repo only has pnpm-lock.yaml.",
       "acceptance": [
@@ -446,6 +446,25 @@
         "`pnpm build` ends with the same gate summary as a build of dev (32 pages, 0 errors, 0 warnings, 30 ignored), and `pnpm check` reports 0 errors."
       ],
       "nota": "tests/example.spec.ts and the dependency go too because nothing else in the repo uses Playwright. CHECKPOINTS.md keeps its manual `A test email sends successfully` item: it is a human check, not the Playwright test. Out of the repo and not done here: the GitHub Actions secrets EMAIL_USERNAME, EMAIL_PASSWORD, NOTIFICATION_EMAIL and RESEND_API_KEY. GitHub runs schedules from main, so the runs stop only when this reaches main."
+    },
+    {
+      "id": "secure-contact-form",
+      "status": "in_progress",
+      "builders": [],
+      "source": "harness-tools spec ~/scripts/specs/01-secure-contact-forms.md (Status: Approved), Implementation plan step 4 — Shine is the pilot. Recipient and sender keep today's hard-coded values, now from env vars: CONTACT_TO_EMAIL=rocio.shineagencia@gmail.com, CONTACT_FROM_EMAIL=noreply@shineagencia.com (set by the repo owner in Netlify, Builds + Functions). Generic error text: exploenergy src/components/ui/form/ContactForm.astro:8, with Shine's own COMPANY_INFO email.",
+      "acceptance": [
+        "src/lib/contact/security.ts exists, is byte-identical to ~/scripts/skills/nuevo-cliente/templates/contact/contact-security.ts, and portfolio-audit shows FORM = esc/hp and CLIB = same for Shine.",
+        "astro.config.mjs declares CONTACT_TO_EMAIL and CONTACT_FROM_EMAIL in env.schema (optional: true), and .env.template lists both names.",
+        "src/actions/contact/getContact.ts has no hard-coded `to:` or `from:` address, uses `replyTo: email`, and does not send to the visitor's address.",
+        "Every visitor value interpolated into the email HTML goes through escapeHtml (checked by reading the diff, not only by grep).",
+        "The phone field uses phoneSchema, and every text field has a .max().",
+        "The contact form component has the `website` honeypot input, and on failure shows the generic text with Shine's contact email, never error.message.",
+        "AGENTS.md § Contact forms matches the nuevo-cliente template.",
+        "~/scripts/scripts/form-smoke.sh exits 0 for this repo.",
+        "`pnpm build` ends with the same SEO gate summary as dev, and `pnpm check` reports 0 errors.",
+        "After the deploy, one real test submission arrives at rocio.shineagencia@gmail.com."
+      ],
+      "nota": "Replaces the unused EMAIL_CONTACT variable. The repo owner sets both variables in Netlify before the merge: with optional: true and no defaults, a missing variable does not fail the build but breaks the live form."
     }
   ]
 }

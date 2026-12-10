@@ -1,7 +1,11 @@
 ---
 import { actions } from "astro:actions";
+import { COMPANY_INFO } from "@/config/companyInfo";
 import Button from "./button.astro";
 import Modal from "./Modal.astro";
+
+// Shown on any non-field failure; never the provider's error text (AGENTS.md § Contact forms, rule 7).
+const errorMessage = `No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos a ${COMPANY_INFO.email}.`;
 ---
 
 <div>
@@ -10,6 +14,11 @@ import Modal from "./Modal.astro";
     class="space-y-10 contact-form"
     method="POST"
   >
+    {/* Honeypot: hidden from sight and from assistive tech; must stay empty */}
+    <div class="sr-only" aria-hidden="true">
+      <input type="text" name="website" tabindex={-1} autocomplete="off" />
+    </div>
+
     <div class="relative">
       <input
         type="text"
@@ -55,7 +64,7 @@ import Modal from "./Modal.astro";
       <input
         transition:persist
         type="tel"
-        placeholder="+57 xxx-xxx-xxxx"
+        placeholder="+57 316 256 0670"
         id="telefono"
         name="telefono"
         required
@@ -115,6 +124,13 @@ import Modal from "./Modal.astro";
         >Enviar</Button
       >
     </div>
+    <p
+      id="form-error"
+      role="alert"
+      data-error-message={errorMessage}
+      class="text-red-500 text-sm text-center"
+    >
+    </p>
   </form>
 
   <!-- Success Modal -->
@@ -269,6 +285,8 @@ import Modal from "./Modal.astro";
     btnSubmit.setAttribute("disabled", "disabled");
 
     const { error } = await actions.getContact(formData);
+    const formError = document.getElementById("form-error") as HTMLParagraphElement;
+    if (formError) formError.textContent = "";
 
     try {
       if (error && isInputError(error)) {
@@ -279,6 +297,9 @@ import Modal from "./Modal.astro";
         });
         btnSubmit.removeAttribute("disabled");
         btnSubmit.textContent = "Enviar";
+      } else if (error) {
+        // Any other failure: fixed generic text, never error.message and never the success modal.
+        if (formError) formError.textContent = formError.dataset.errorMessage ?? "";
       } else {
         // Success! Clear the form and show success modal
         form.reset();
