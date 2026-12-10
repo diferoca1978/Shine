@@ -1,25 +1,46 @@
-import { defineAction, ActionError } from 'astro:actions';
-import { z } from 'astro:schema';
+import { defineAction } from 'astro:actions';
+import { z } from 'astro/zod';
 import { Resend } from 'resend';
-
-const resend = new Resend(import.meta.env.RESEND_API_KEY)
+import { COMPANY_INFO } from '@/config/companyInfo';
+import {
+  escapeHtml,
+  honeypotField,
+  isHoneypotFilled,
+  phoneSchema,
+  getMailConfig,
+  sendFailure,
+} from '@/lib/contact/security';
 
 export const getContact = defineAction({
   accept: 'form',
   input: z.object({
     fullName: z.string().min(3, 'El nombre debe contener minimo 3 letras').max(30, 'El nombre es demasiado largo'),
-    email: z.string().email('Debe ser un correo valido'),
-    telefono: z.string().min(10, 'El teléfono debe tener al menos 10 dígitos'),
+    email: z.string().email('Debe ser un correo valido').max(254, 'El correo es demasiado largo'),
+    telefono: phoneSchema,
     inquietudes: z.string().min(10, 'El mensaje debe contener minimo 10 letras.' ).max(500, 'El mensaje es demasiado largo.'),
     terms: z.union([z.literal('true'), z.null()]).refine(val => val === 'true', { 
       message: 'Debes aceptar los términos y condiciones' 
-    })
+    }),
+    ...honeypotField,
   }),
-  handler: async ({fullName, email, telefono, inquietudes}) => {
+  handler: async ({fullName, email, telefono, inquietudes, website}) => {
+    // Honeypot first: pretend success, send nothing (AGENTS.md § Contact forms, rule 3).
+    if (isHoneypotFilled(website)) return { ok: true };
+
+    // Recipient and sender only from env vars (rule 1); throws the generic error if missing.
+    const { apiKey, to, from } = getMailConfig(COMPANY_INFO.name);
+
+    // Every visitor value goes through escapeHtml, hrefs included (rule 5).
+    const safeName = escapeHtml(fullName);
+    const safeEmail = escapeHtml(email);
+    const safePhone = escapeHtml(telefono);
+    const safeMessage = escapeHtml(inquietudes);
+
     try {
-       const { data, error } = await resend.emails.send({
-        from: 'Shine <noreply@shineagencia.com>',
-        to: ['rocio.shineagencia@gmail.com'],
+       const { data, error } = await new Resend(apiKey).emails.send({
+        from,
+        to,
+        replyTo: email, // the visitor's address is only ever replyTo (rule 6)
         subject: 'Nuevo contacto desde la web',
         html: `
         <!DOCTYPE html>
@@ -53,7 +74,7 @@ export const getContact = defineAction({
                     NOMBRE
                   </div>
                   <p style="margin: 0; color: #000; font-size: 16px; font-weight: 500;">
-                    ${fullName}
+                    ${safeName}
                   </p>
                 </div>
 
@@ -62,7 +83,7 @@ export const getContact = defineAction({
                     EMAIL
                   </div>
                   <p style="margin: 0; color: #000; font-size: 16px;">
-                    <a href="mailto:${email}" style="color: #000; text-decoration: none;">${email}</a>
+                    <a href="mailto:${safeEmail}" style="color: #000; text-decoration: none;">${safeEmail}</a>
                   </p>
                 </div>
 
@@ -71,7 +92,7 @@ export const getContact = defineAction({
                     TELÉFONO
                   </div>
                   <p style="margin: 0; color: #000; font-size: 16px;">
-                    <a href="tel:${telefono}" style="color: #000; text-decoration: none;">${telefono}</a>
+                    <a href="tel:${safePhone}" style="color: #000; text-decoration: none;">${safePhone}</a>
                   </p>
                 </div>
 
@@ -81,7 +102,7 @@ export const getContact = defineAction({
                   </div>
                   <div style="background-color: #FEFEFE; border: 2px solid #E6C975; border-radius: 6px; padding: 16px;">
                     <p style="margin: 0; color: #000; font-size: 15px; line-height: 1.6; white-space: pre-wrap;">
-                      ${inquietudes}
+                      ${safeMessage}
                     </p>
                   </div>
                 </div>
@@ -89,7 +110,7 @@ export const getContact = defineAction({
 
               <!-- CTA Button -->
               <div style="text-align: center; margin-bottom: 24px;">
-                <a href="mailto:${email}" style="display: inline-block; background: #a5b89f; color: #FEFEFE; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px; box-shadow: 0 2px 4px rgba(197, 168, 216, 0.3);">
+                <a href="mailto:${safeEmail}" style="display: inline-block; background: #a5b89f; color: #FEFEFE; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px; box-shadow: 0 2px 4px rgba(197, 168, 216, 0.3);">
                   Responder al cliente
                 </a>
               </div>
@@ -115,23 +136,13 @@ export const getContact = defineAction({
         </html>`
       });
 
-      if (error) {
-        console.error('Resend error:', error);
-        throw new ActionError({
-          code: 'INTERNAL_SERVER_ERROR',
-          message: error.message
-        });
-      }
-      
-      
+      // Generic error to the visitor, the real one only in the logs (rule 7).
+      if (error) sendFailure(error);
+
       return { ok: true, data }
-      
+
     } catch (err) {
-      console.error('Handler error:', err);
-      throw new ActionError({
-        code: 'INTERNAL_SERVER_ERROR',
-        message: err instanceof Error ? err.message : 'Unknown error occurred'
-      });
+      sendFailure(err);
     }
   }
 })

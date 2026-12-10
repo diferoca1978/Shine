@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig, fontProviders } from "astro/config";
+import { defineConfig, envField, fontProviders } from "astro/config";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -128,4 +128,14 @@ export default defineConfig({
       images: true,
     },
   }),
+
+  // Contact form mail settings (AGENTS.md § Contact forms, rule 1).
+  // optional: a missing var shows the generic error on submit instead of failing the build.
+  env: {
+    schema: {
+      RESEND_API_KEY: envField.string({ context: "server", access: "secret", optional: true }),
+      CONTACT_TO_EMAIL: envField.string({ context: "server", access: "secret", optional: true }),
+      CONTACT_FROM_EMAIL: envField.string({ context: "server", access: "secret", optional: true }),
+    },
+  },
 });
