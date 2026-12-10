@@ -94,8 +94,13 @@ export function getMailConfig(senderName: string): MailConfig {
   };
 }
 
-/** Log the real error server-side and throw the generic one (rule 7). */
+/**
+ * Log the real error server-side and throw the generic one (rule 7).
+ * Safe to call from both the `if (error)` branch and the `catch`: the generic
+ * error thrown by the first call is rethrown as-is, so it is logged only once.
+ */
 export function sendFailure(err: unknown): never {
+  if (err instanceof ActionError && err.message === GENERIC_SEND_ERROR) throw err;
   console.error("Contact form: send failed:", err);
   throw new ActionError({
     code: "INTERNAL_SERVER_ERROR",
