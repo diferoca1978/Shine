@@ -66,11 +66,11 @@ Both lanes converge on the same chain from step 3 onward:
      `acceptance` are both filled in — a feature cannot move to
      `in_progress` without both.
 3. **Implement.** `/spec-impl NN` (full lane) or `/spec-impl feature <id>`
-   (light lane). `/spec-impl` delegates every step that writes or modifies
-   code to the `coder` subagent, one step per call; the session itself
-   orchestrates — branch, per-step pauses, diff review, ambiguities (see
-   `.claude/agents/coder.md` § "When invoked from `/spec-impl`" for the
-   subagent's side). Both create a branch under
+   (light lane). `/spec-impl` writes the code in the session by default,
+   following the `astro-build` skill, and hands a step to a subagent only
+   when it is large and self-contained (the brief it sends carries the
+   rules). The session keeps the branch, the per-step pauses, the diff
+   review and the ambiguities. Both create a branch under
    `BranchPrefix` (`specs/.spec-config.yml`, default `feature/`), mark the
    entry `in_progress`, and implement step by step with pauses for
    review. A user asking for the implementation in the current turn does

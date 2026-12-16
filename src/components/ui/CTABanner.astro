@@ -90,68 +90,9 @@ const textColorVariants = {
 
 {animated && (
   <script>
-    import { gsap } from "gsap";
-    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    import { ctaBannerAnimation } from "@/utils/scripts/globalAnimations/ctaBannerAnimation";
 
-    gsap.registerPlugin(ScrollTrigger);
-
-    document.addEventListener("DOMContentLoaded", () => {
-      const ctaBanner = document.querySelector(".cta-banner[data-animated='true']");
-
-      if (ctaBanner) {
-        // Set initial states
-        gsap.set(".cta-title", { y: 30, autoAlpha: 0 });
-        gsap.set(".cta-description", { y: 30, autoAlpha: 0 });
-        gsap.set(".cta-button", { y: 30, autoAlpha: 0 });
-
-        // Create timeline for sequential animation
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: ctaBanner,
-            start: "top 80%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse",
-            markers: false,
-          }
-        });
-
-        tl.to(".cta-title", {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.8,
-          ease: "power2.out"
-        })
-        .to(".cta-description", {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.8,
-          ease: "power2.out"
-        }, "-=0.4")
-        .to(".cta-button", {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.8,
-          ease: "power2.out"
-        }, "-=0.4");
-
-        // Add hover effect for the entire banner
-        ctaBanner.addEventListener("mouseenter", () => {
-          gsap.to(ctaBanner, {
-            scale: 1.02,
-            duration: 0.3,
-            ease: "power2.out"
-          });
-        });
-
-        ctaBanner.addEventListener("mouseleave", () => {
-          gsap.to(ctaBanner, {
-            scale: 1,
-            duration: 0.3,
-            ease: "power2.out"
-          });
-        });
-      }
-    });
+    ctaBannerAnimation();
   </script>
 )}
 
@@ -165,4 +106,9 @@ const textColorVariants = {
     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .cta-banner {
+      transition: none;
+    }
+  }
 </style>
