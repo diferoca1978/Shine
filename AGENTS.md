@@ -4,6 +4,10 @@ Guidance for any coding agent — including Claude Code and the `front-end-astro
 and `seo-guide-lines` skills — when working in this repository. This is the
 single, agent-agnostic source of truth (`CLAUDE.md` is just a pointer here).
 
+Before writing or changing code, load the `astro-build` skill (if your runtime cannot
+find it, read `~/scripts/skills/astro-build/SKILL.md`). Where this file and the skill
+differ (folders such as `section/landing/` or `perPageAnimations/`), this file wins.
+
 > **This is a live, already-built production site** (shineagencia.com), not a
 > fresh clone of a boilerplate. It adopted the `astro-harness` contract format
 > after the fact, so there was never a brief-ingest step here — every
@@ -311,8 +315,9 @@ Both lanes converge from there: implementation pauses for review, then
 landed) — no agent marks a spec `Approved` or a feature `"done"` itself, only
 a human does, after verification passes.
 
-In both lanes `/spec-impl` executes every code step via the `coder` subagent
-(one step per call) and stays the orchestrator — branch, per-step pauses,
+In both lanes `/spec-impl` writes the code in the main session following
+`astro-build` (a large, self-contained step may go to a subagent with a brief
+that carries the rules) and stays the orchestrator — branch, per-step pauses,
 diff review, ambiguities.
 
 **Source documents currently available for the light lane:**
@@ -392,7 +397,7 @@ live in `.claude/agents/`.
   specialists already run on cheaper models (see table).
 - **Escalate to Opus manually** (`/model opus`) only for genuinely hard work
   that stays in the main session: ambiguous architecture, complex planning, or
-  advanced Three.js work `coder` flags back up.
+  advanced Three.js work flagged during implementation.
 
 ### Delegate vs. handle inline
 
@@ -401,7 +406,7 @@ Delegation is **not free**: every subagent starts cold and re-derives context
 
 - **Delegate** when the work is substantial and self-contained enough that the
   cold-start cost amortizes: building a whole section/feature, a multi-file
-  refactor/review, a real research dive, a git commit flow.
+  refactor/review, a real research dive.
 - **Handle inline** for small, context-bound work: general questions,
   single-file reads, quick lookups, a one-line tweak, and **any visual work
   that needs an attached image** (subagents can't receive image attachments).
@@ -410,9 +415,8 @@ Delegation is **not free**: every subagent starts cold and re-derives context
 
 | Request type                                                                          | Delegate to  | Model  |
 | ------------------------------------------------------------------------------------- | ------------ | ------ |
-| git: stage, commit, push, open a PR                                                   | `git-ops`    | haiku  |
 | save or recall memory/context/past decisions (Engram)                                 | `memory-ops` | haiku  |
-| bug fix, CSS/Tailwind tweak, isolated component, new feature, visual work (no image)  | `coder`      | sonnet |
+| bug fix, CSS/Tailwind tweak, isolated component, new feature, visual work (no image)  | inline, with the `astro-build` skill | — |
 | multi-file refactor, PR/code review, architecture decisions                           | `reviewer`   | sonnet |
 | web research, external documentation (Context7), browsing with agent-browser          | `research`   | sonnet |
 | verify a spec's or feature's acceptance criteria against the real build               | `spec-verifier` | haiku |
@@ -421,9 +425,17 @@ Delegation is **not free**: every subagent starts cold and re-derives context
 
 - Never let a subagent commit or push without the user explicitly asking for
   it **in the current turn** — a past approval does not carry over.
-- Never let `git-ops` push or open a PR unless the user requested that
-  specific action this turn.
 - Image-based visual work stays in the orchestrator session.
+
+## Git
+
+Commit, push and PR go through the `gitworkflow` skill: the user runs
+`/gitworkflow` (source: `~/scripts/skills/gitworkflow/SKILL.md`). It pushes or
+opens a PR only when the user invokes it in the current turn. Repo notes on top
+of it:
+
+- One feature ≈ one commit, so `git log` stays the build log (see
+  _Where state & memory live_).
 
 ## Conventions for writing components (must-follow)
 
@@ -530,3 +542,7 @@ example in this repo.
 - **Division of labor**: `front-end-astro` builds the markup (no animation) →
   the `gsap-*` skills inform the animation → this contract dictates where it
   goes and that it respects reduced motion.
+
+## check.sh exceptions
+
+- `inline-style` `src/layouts/MainLayout.astro` — GTM `<noscript>` iframe: Google's snippet requires that `style`.
