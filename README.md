@@ -144,3 +144,5 @@ The site exposes structured plain-text endpoints for AI crawlers:
 - **Sitemap**: Auto-generated via `@astrojs/sitemap`
 - **Build command**: `npm run build`
 - **Publish directory**: `dist/`
+
+<!-- gitworkflow skill test -->
