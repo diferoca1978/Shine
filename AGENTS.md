@@ -446,12 +446,6 @@ of it:
 - SVG icons: import from `@/assets/icons/`, never inline `<svg>` markup.
 - No inline `style=""`, no arbitrary values (`h-[220px]`).
 - Tailwind 4 gradients: `bg-linear-to-*` (never the v3 `bg-gradient-to-*`).
-  **Two existing files still use the old `bg-gradient-to-*` syntax —
-  `src/components/ui/CTABanner.astro` and
-  `src/components/section/landing/LatestProjects.2.astro`. Tailwind 4 keeps
-  `bg-gradient-to-*` as a supported alias so these still render, but new code
-  must use `bg-linear-to-*`; fix the two existing files opportunistically if
-  you touch them.**
 - **No `<br />` tags** — wrap the segment in `<span class="block">` instead;
   use Tailwind spacing utilities (`mb-*`, `space-y-*`) between elements.
 - Animations live in `src/utils/scripts/globalAnimations/` (site-wide: navbar,
