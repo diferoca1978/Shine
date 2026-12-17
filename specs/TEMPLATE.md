@@ -1,6 +1,6 @@
 # NN — <slug title>
 
-**Status:** Draft <!-- Draft | Approved — only a human may change this to Approved -->
+**Status:** Draft <!-- Draft | Approved | Implemented — only a human may set Approved or Implemented -->
 
 ## Goal
 

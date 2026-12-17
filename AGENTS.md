@@ -291,10 +291,8 @@ time) while building, route it to the right builder skill (below), mark
 
 ### Development workflow — full lane vs. light lane
 
-As of the `spec` / `spec-impl` / `adapt-harness` skills and the
-`spec-verifier` subagent being added to this repo, all work now goes through
-one of two lanes — see `specs/README.md` for the full mechanics. The routing
-question is mechanical, not a judgment call:
+All work goes through one of two lanes — see `specs/README.md` for the full
+mechanics. The routing question is mechanical, not a judgment call:
 
 **Is the answer already written in an approved document (a brief, client-
 supplied content, an approved audit)?**
@@ -309,11 +307,13 @@ supplied content, an approved audit)?**
   `/spec` → `Status: Draft`. Only a human may flip it to `Approved`; a Draft
   is not authorization to implement. Then `/spec-impl NN`.
 
-Both lanes converge from there: implementation pauses for review, then
-`spec-verifier` checks every acceptance criterion for real against the build
-(including, for the light lane, confirming the cited `source` text actually
-landed) — no agent marks a spec `Approved` or a feature `"done"` itself, only
-a human does, after verification passes.
+Both lanes converge from there: implementation pauses for review, then the
+`spec-verify` skill (`/spec-verify NN-slug` or `/spec-verify feature <id>`),
+in a context that did not write the code, checks every acceptance criterion
+for real against the build (including, for the light lane, confirming the
+cited `source` text actually landed) — no agent marks a spec `Approved` or a
+feature `"done"` itself. After verification passes, a human sets the spec's
+`Status` to `Implemented` (or the feature's `status` to `done`).
 
 In both lanes `/spec-impl` writes the code in the main session following
 `astro-build` (a large, self-contained step may go to a subagent with a brief
@@ -419,7 +419,7 @@ Delegation is **not free**: every subagent starts cold and re-derives context
 | bug fix, CSS/Tailwind tweak, isolated component, new feature, visual work (no image)  | inline, with the `astro-build` skill | — |
 | multi-file refactor, PR/code review, architecture decisions                           | `reviewer`   | sonnet |
 | web research, external documentation (Context7), browsing with agent-browser          | `research`   | sonnet |
-| verify a spec's or feature's acceptance criteria against the real build               | `spec-verifier` | haiku |
+| verify a spec's or feature's acceptance criteria against the real build               | inline, with the `spec-verify` skill (`/spec-verify NN-slug`) | — |
 
 ### Non-negotiables
 

@@ -90,7 +90,7 @@ work goes through, and the routing rule between them:
   `acceptance` (boolean criteria) → `/spec-impl feature <id>` implements
   it.
 - **Both lanes end the same way** — implementation with pauses for
-  review, then `spec-verifier` checks the criteria against the real
+  review, then the `spec-verify` skill checks the criteria against the real
   build, then a human commits. No agent marks a spec `Approved` or a
   feature `done`.
 
