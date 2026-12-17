@@ -79,37 +79,9 @@ Both types of elements share a similar structure and styling logic, with customi
 
 {animation && (
   <script>
-    import { gsap } from "gsap";
+    import { buttonStarAnimation } from "@/utils/scripts/globalAnimations/buttonStarAnimation";
 
-    document.addEventListener("DOMContentLoaded", () => {
-      const animatedButtons = document.querySelectorAll(".star-animate");
-
-      animatedButtons.forEach((button) => {
-        const stars = button.querySelectorAll(".star, svg, img");
-
-        if (stars.length > 0) {
-          button.addEventListener("mouseenter", () => {
-            gsap.to(stars, {
-              rotation: 360,
-              scale: 1.1,
-              duration: 0.6,
-              ease: "power2.out",
-              transformOrigin: "center center"
-            });
-          });
-
-          button.addEventListener("mouseleave", () => {
-            gsap.to(stars, {
-              rotation: 0,
-              scale: 1,
-              duration: 0.3,
-              ease: "power2.out",
-              transformOrigin: "center center"
-            });
-          });
-        }
-      });
-    });
+    buttonStarAnimation();
   </script>
 )}
 

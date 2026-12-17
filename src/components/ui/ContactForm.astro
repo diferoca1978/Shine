@@ -140,13 +140,12 @@ const errorMessage = `No pudimos enviar tu mensaje. Inténtalo de nuevo o escrí
 <script>
   import { actions } from "astro:actions";
   import { isInputError } from "astro:actions";
-  import { gsap } from "gsap";
+  import { createSuccessModalAnimation } from "@/utils/scripts/perPageAnimations/contact/successModalAnimation";
 
   const form = document.querySelector(".contact-form") as HTMLFormElement;
   const btnSubmit = document.querySelector(".btn-submit") as HTMLButtonElement;
   const modal = document.getElementById("success-modal") as HTMLElement;
-  const modalContent = modal?.querySelector(".modal-content") as HTMLElement;
-  const modalIcon = modal?.querySelector(".modal-icon") as HTMLElement;
+  const modalAnimation = modal ? createSuccessModalAnimation(modal) : null;
 
   let isModalOpen = false;
   let previousFocusedElement: HTMLElement | null = null;
@@ -162,40 +161,7 @@ const errorMessage = `No pudimos enviar tu mensaje. Inténtalo de nuevo o escrí
     // Prevent body scroll
     document.body.style.overflow = "hidden";
 
-    // Set initial state
-    gsap.set(modal, { display: "flex", autoAlpha: 0 });
-    gsap.set(modalContent, { scale: 0.8, y: 30 });
-    gsap.set(modalIcon, { scale: 0, rotation: -180 });
-
-    // Animate modal entrance
-    const timeline = gsap.timeline();
-
-    timeline
-      .to(modal, {
-        autoAlpha: 1,
-        duration: 0.3,
-        ease: "power2.out",
-      })
-      .to(
-        modalContent,
-        {
-          scale: 1,
-          y: 0,
-          duration: 0.5,
-          ease: "back.out(1.7)",
-        },
-        "-=0.2",
-      )
-      .to(
-        modalIcon,
-        {
-          scale: 1,
-          rotation: 0,
-          duration: 0.6,
-          ease: "elastic.out(1, 0.5)",
-        },
-        "-=0.3",
-      );
+    modalAnimation?.open();
 
     // Auto-close after 5 seconds
     autoCloseTimer = window.setTimeout(() => {
@@ -212,45 +178,15 @@ const errorMessage = `No pudimos enviar tu mensaje. Inténtalo de nuevo o escrí
       autoCloseTimer = null;
     }
 
-    const timeline = gsap.timeline({
-      onComplete: () => {
-        isModalOpen = false;
-        document.body.style.overflow = "";
-        gsap.set(modal, { display: "none" });
+    modalAnimation?.close(() => {
+      isModalOpen = false;
+      document.body.style.overflow = "";
 
-        // Return focus to previously focused element
-        if (previousFocusedElement) {
-          previousFocusedElement.focus();
-        }
-      },
+      // Return focus to previously focused element
+      if (previousFocusedElement) {
+        previousFocusedElement.focus();
+      }
     });
-
-    timeline
-      .to(modalIcon, {
-        scale: 0,
-        rotation: 180,
-        duration: 0.3,
-        ease: "power2.in",
-      })
-      .to(
-        modalContent,
-        {
-          scale: 0.8,
-          y: 30,
-          duration: 0.3,
-          ease: "power2.in",
-        },
-        "-=0.2",
-      )
-      .to(
-        modal,
-        {
-          autoAlpha: 0,
-          duration: 0.2,
-          ease: "power2.in",
-        },
-        "-=0.1",
-      );
   }
 
   // Modal Event Listeners
