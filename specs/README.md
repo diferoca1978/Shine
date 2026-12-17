@@ -77,13 +77,16 @@ Both lanes converge on the same chain from step 3 onward:
    not substitute for `Status: Approved` or a filled-in `source` +
    `acceptance` — if neither is on file, stop and ask for one instead of
    guessing at scope.
-4. **Verify.** `spec-verifier` runs every acceptance criterion for real
-   against the build — including, for the light lane, confirming the
+4. **Verify.** The `spec-verify` skill (`/spec-verify NN-slug` or
+   `/spec-verify feature <id>`) runs every acceptance criterion for real
+   against the build, in a context that did not write the code — including,
+   for the light lane, confirming the
    exact text cited in `source` actually appears in the built output.
    Neither lane marks itself `done` — that's the next step.
 5. **A human commits.** Once verification passes, a human reviews and
    commits. A full-lane spec file stays in `specs/` as a record — it is
-   not deleted or marked "done"; the commit that implements it is the
+   not deleted. After a passing verification a human sets its `Status` to
+   `Implemented` (no agent does); the commit that implements it is the
    completion record. A light-lane entry is the one place status *does*
    flip (`status: done`), but only by human action, same as `Approved`.
 
@@ -97,7 +100,7 @@ Both lanes converge on the same chain from step 3 onward:
   it does not duplicate any of the three.
 - **Not required for work an approved document already answers.** That's
   the light lane — see the routing rule above. It still goes through SDD
-  (`source` + `acceptance`, `/spec-impl feature`, `spec-verifier`), just
+  (`source` + `acceptance`, `/spec-impl feature`, `/spec-verify`), just
   not through this folder.
 - **Not a running task list.** One file per full-lane change, written
   once, approved once. If a spec's scope needs to change materially after
