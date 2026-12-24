@@ -259,10 +259,15 @@ export function generatePageSEO(options: {
   canonicalPath?: string;
   image?: string;
   noindex?: boolean;
+  /** Append ` | <company name>` to the title. Defaults to true. */
+  brandSuffix?: boolean;
 }): SEOProps {
   const fullUrl = siteUrl(options.path);
   const canonicalPath = options.canonicalPath ?? options.path;
-  const fullTitle = `${options.title} | ${COMPANY_INFO.name}`;
+  const fullTitle =
+    options.brandSuffix === false
+      ? options.title
+      : `${options.title} | ${COMPANY_INFO.name}`;
 
   return {
     title: fullTitle,
