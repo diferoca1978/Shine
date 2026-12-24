@@ -53,8 +53,8 @@ Los chatbots como ChatGPT o Gemini prefieren contenido bien estructurado. Astro 
 
 ## Preguntas Frecuentes sobre Astro
 
-### ¿Astro sirve para tiendas online (E-commerce)?
-Sí. Astro es excelente para e-commerce porque los catálogos de productos requieren cargar muy rápido. Se integra perfectamente con Shopify o plataformas headless, permitiendo mostrar productos (Product Schema) de forma eficiente a las IAs.
+### ¿Astro sirve para tiendas online (Ecommerce)?
+Sí. Astro es excelente para ecommerce porque los catálogos de productos requieren cargar muy rápido. Se integra perfectamente con Shopify o plataformas headless, permitiendo mostrar productos (Product Schema) de forma eficiente a las IAs.
 
 ### ¿Es difícil migrar mi sitio actual a Astro?
 Depende de la complejidad, pero Astro permite integrar componentes de React, Vue o Svelte. Esto facilita la transición sin reescribir todo desde cero, manteniendo una estructura web lógica.
