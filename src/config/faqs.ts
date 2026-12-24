@@ -90,7 +90,7 @@ export const disenoWebFAQs: FAQItem[] = [
   {
     question: "¿Cuántas páginas incluye el sitio web?",
     answer:
-      "Un sitio básico informativo típico incluye: Tres paginas (Home, nosotros y/o dos paginas de servicios). Si necesitas más páginas o funcionalidades especiales, las cotizamos desde el diagnóstico. El alcance queda definido antes de empezar — sin cambios de precio a mitad del proyecto.",
+      "El plan Básico incluye tres páginas: Home y dos a elegir entre Quiénes somos, Contacto y Servicios. Las dos pueden ser de servicios. Si necesitas más páginas o funcionalidades especiales, las cotizamos desde el diagnóstico. El alcance queda definido antes de empezar — sin cambios de precio a mitad del proyecto.",
     category: "diseno-web",
   },
   {
