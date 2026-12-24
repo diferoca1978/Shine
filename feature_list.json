@@ -465,6 +465,19 @@
         "After the deploy, one real test submission arrives at rocio.shineagencia@gmail.com."
       ],
       "nota": "Replaces the unused EMAIL_CONTACT variable. The repo owner sets both variables in Netlify before the merge: with optional: true and no defaults, a missing variable does not fail the build but breaks the live form."
+    },
+    {
+      "id": "fix-faq-basico-page-count",
+      "status": "done",
+      "builders": [],
+      "source": "~/shine-business/sources/website-profile.md § Planes web vigentes (lines 42-49), row Básico: `3: Home y dos a elegir entre Quiénes somos, Contacto y Servicios (pueden ser dos de servicios)`, content corrected by Diego on 2026-12-22. Diego approved the exact FAQ wording quoted in `acceptance` in his request of 2026-12-24. It replaces the first sentence of the answer to `¿Cuántas páginas incluye el sitio web?` in src/config/faqs.ts:93.",
+      "acceptance": [
+        "After `pnpm build`, the exact text `El plan Básico incluye tres páginas: Home y dos a elegir entre Quiénes somos, Contacto y Servicios. Las dos pueden ser de servicios.` appears in every file under dist/ that contains the question `¿Cuántas páginas incluye el sitio web?`.",
+        "The previous sentence, `Un sitio básico informativo típico incluye: Tres paginas (Home, nosotros y/o dos paginas de servicios).`, no longer appears anywhere in src/ or dist/.",
+        "The rest of the answer is unchanged: `Si necesitas más páginas o funcionalidades especiales, las cotizamos desde el diagnóstico. El alcance queda definido antes de empezar — sin cambios de precio a mitad del proyecto.`",
+        "`pnpm build` passes (the SEO gate reports 0 errors) and `pnpm check` reports 0 errors."
+      ],
+      "nota": "Text-only change in src/config/faqs.ts. The question is rendered on /servicios/diseno-web-estrategico/ and, through src/utils/llms.ts, in /llms/servicios/diseno-web-estrategico.txt. Out: the v5 portfolio in Drive, which Diego corrects himself."
     }
   ]
 }
