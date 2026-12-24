@@ -478,6 +478,21 @@
         "`pnpm build` passes (the SEO gate reports 0 errors) and `pnpm check` reports 0 errors."
       ],
       "nota": "Text-only change in src/config/faqs.ts. The question is rendered on /servicios/diseno-web-estrategico/ and, through src/utils/llms.ts, in /llms/servicios/diseno-web-estrategico.txt. Out: the v5 portfolio in Drive, which Diego corrects himself."
+    },
+    {
+      "id": "remove-faq-dashes",
+      "status": "done",
+      "builders": [],
+      "source": "Repo owner's request of 2026-12-24: review every FAQ on the site and remove any `_`, `-` or `*` character. The FAQs live in src/config/faqs.ts (home and the 3 service pages) and in the FAQ section of 3 blog posts: ventajas-astro-framework-2026.md, seguridad-web-astro-framework.md and marca-personal-ai.md. On dev @ 4414340 the visible text had 9 em dashes and `post-entrega` in faqs.ts, `E-commerce`/`e-commerce` in ventajas-astro-framework-2026.md and `E-E-A-T` in marca-personal-ai.md. Later the same day the owner extended the scope to 3 typos in the answers of faqs.ts: `mas complejo`, `acosejamos` and `segun la cantidad`.",
+      "acceptance": [
+        "No `question` or `answer` string in src/config/faqs.ts contains `_`, `*`, `-`, an en dash or an em dash. The `category` slugs (`diseno-web`, `publicidad-digital`) keep their hyphen: they are code, not visible text.",
+        "In dist/index.html and the 3 dist/servicios/<slug>/index.html, the text of every `[data-faq-item]` has none of those characters. The same holds for the `## Preguntas Frecuentes` section of the 3 dist/llms/servicios/<slug>.txt.",
+        "The rendered text of the FAQ section of the 3 blog posts has none of those characters, except `E-E-A-T` in marca-personal-ai, which is the name Google gives the concept and is used in the rest of that post.",
+        "src/config/faqs.ts and the built FAQs read `un sitio web más complejo`, `aconsejamos realizar mantenimiento trimestral` and `se acuerda según la cantidad de horas`. `mas complejo`, `acosejamos` and `segun la` no longer appear in src/config/faqs.ts or in the FAQs under dist/.",
+        "Apart from those 3 typos, only punctuation and the words needed to replace it change: no FAQ is added, removed or reordered, and no figure, price or deadline changes.",
+        "`pnpm build` passes (the SEO gate reports 0 errors) and `pnpm check` reports 0 errors."
+      ],
+      "nota": "Replaces the em dash quoted in acceptance item 3 of fix-faq-basico-page-count with a comma. The `**` around the questions in marca-personal-ai.md is Markdown bold and is not visible on the page; it does show in the raw Markdown of /llms/marca-personal-ai.txt and /llms-full.txt. Out: dashes outside the FAQs."
     }
   ]
 }

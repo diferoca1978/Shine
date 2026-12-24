@@ -44,7 +44,7 @@ export const generalFAQs: FAQItem[] = [
   {
     question: "¿Qué pasa en el diagnóstico gratuito?",
     answer:
-      "Es una sesión de 30 minutos por videollamada donde analizamos tu situación digital actual, tus objetivos de negocio y los obstáculos que te están frenando. Al finalizar recibes una recomendación concreta: qué hacer, por qué y cuánto costaría. No es una presentación de ventas — es un diagnóstico real que te sirve aunque decidas no contratar con nosotros.",
+      "Es una sesión de 30 minutos por videollamada donde analizamos tu situación digital actual, tus objetivos de negocio y los obstáculos que te están frenando. Al finalizar recibes una recomendación concreta: qué hacer, por qué y cuánto costaría. No es una presentación de ventas, es un diagnóstico real que te sirve aunque decidas no contratar con nosotros.",
     category: "general",
   },
   {
@@ -56,7 +56,7 @@ export const generalFAQs: FAQItem[] = [
   {
     question: "¿Qué tan rápido entrega Shine sus proyectos?",
     answer:
-      "Depende del servicio: un sitio web informativo (Landing page) tarda entre 1 y 2 semanas dependiendo del feedback, un sitio web mas complejo o tienda online entre 2 y 4 semanas, y las campañas de publicidad digital se lanzan dentro de los primeros 7 días hábiles tras el inicio. En todos los casos entregamos un cronograma con fechas por etapa antes de comenzar. Cumplir los tiempos acordados es parte de nuestro compromiso.",
+      "Depende del servicio: un sitio web informativo (Landing page) tarda entre 1 y 2 semanas dependiendo del feedback, un sitio web más complejo o tienda online entre 2 y 4 semanas, y las campañas de publicidad digital se lanzan dentro de los primeros 7 días hábiles tras el inicio. En todos los casos entregamos un cronograma con fechas por etapa antes de comenzar. Cumplir los tiempos acordados es parte de nuestro compromiso.",
     category: "general",
   },
 ];
@@ -66,7 +66,7 @@ export const disenoWebFAQs: FAQItem[] = [
   {
     question: "¿Qué es Astro y por qué es mejor que WordPress?",
     answer:
-      "Astro es la tecnología con la que construimos tu sitio web. Piénsalo así: WordPress es como una navaja suiza — hace de todo, pero viene cargada de herramientas que probablemente nunca vas a usar, y eso hace que tu sitio sea lento y más vulnerable a ataques. Astro, en cambio, entrega solo lo que tu visitante necesita ver, sin peso extra. El resultado es un sitio que carga entre 2 y 10 veces más rápido, que Google premia con mejor posición en los resultados de búsqueda, y que no depende de actualizaciones constantes para mantenerse seguro.",
+      "Astro es la tecnología con la que construimos tu sitio web. Piénsalo así: WordPress es como una navaja suiza que hace de todo, pero viene cargada de herramientas que probablemente nunca vas a usar, y eso hace que tu sitio sea lento y más vulnerable a ataques. Astro, en cambio, entrega solo lo que tu visitante necesita ver, sin peso extra. El resultado es un sitio que carga entre 2 y 10 veces más rápido, que Google premia con mejor posición en los resultados de búsqueda, y que no depende de actualizaciones constantes para mantenerse seguro.",
     category: "diseno-web",
   },
   {
@@ -78,31 +78,31 @@ export const disenoWebFAQs: FAQItem[] = [
   {
     question: "¿El servicio de diseño web incluye SEO?",
     answer:
-      "Sí, está incluido desde el principio — no es un extra. SEO es básicamente todo lo que le dice a Google que tu sitio existe, de qué trata y por qué merece aparecer en los primeros resultados. Nosotros configuramos eso correctamente mientras construimos tu sitio, velocidad de carga optimizada y configuración de Google Search Console. No lo cobramos aparte porque para nosotros es parte de hacer bien el trabajo, no un servicio adicional.",
+      "Sí, está incluido desde el principio, no es un extra. SEO es básicamente todo lo que le dice a Google que tu sitio existe, de qué trata y por qué merece aparecer en los primeros resultados. Nosotros configuramos eso correctamente mientras construimos tu sitio, velocidad de carga optimizada y configuración de Google Search Console. No lo cobramos aparte porque para nosotros es parte de hacer bien el trabajo, no un servicio adicional.",
     category: "diseno-web",
   },
   {
     question: "¿Mi web va a funcionar bien en celular?",
     answer:
-      "Todos nuestros sitios son 100% responsive y están diseñados primero para móvil. Más del 70% del tráfico web en Colombia llega desde celular, así que el diseño mobile no es un extra — es el estándar base de todo proyecto.",
+      "Todos nuestros sitios son 100% responsive y están diseñados primero para móvil. Más del 70% del tráfico web en Colombia llega desde celular, así que el diseño mobile no es un extra, es el estándar base de todo proyecto.",
     category: "diseno-web",
   },
   {
     question: "¿Cuántas páginas incluye el sitio web?",
     answer:
-      "El plan Básico incluye tres páginas: Home y dos a elegir entre Quiénes somos, Contacto y Servicios. Las dos pueden ser de servicios. Si necesitas más páginas o funcionalidades especiales, las cotizamos desde el diagnóstico. El alcance queda definido antes de empezar — sin cambios de precio a mitad del proyecto.",
+      "El plan Básico incluye tres páginas: Home y dos a elegir entre Quiénes somos, Contacto y Servicios. Las dos pueden ser de servicios. Si necesitas más páginas o funcionalidades especiales, las cotizamos desde el diagnóstico. El alcance queda definido antes de empezar, sin cambios de precio a mitad del proyecto.",
     category: "diseno-web",
   },
   {
     question: "¿Necesito comprar dominio y hosting por separado?",
     answer:
-      "El hosting te lo damos gratis — no tienes que buscarlo ni pagarlo por separado. Para el dominio (el nombre de tu sitio, como tunegocio.com), te asesoramos en elegirlo y lo configuramos nosotros. Lo único que necesitas decidir es el nombre; nosotros nos encargamos del resto.",
+      "El hosting te lo damos gratis: no tienes que buscarlo ni pagarlo por separado. Para el dominio (el nombre de tu sitio, como tunegocio.com), te asesoramos en elegirlo y lo configuramos nosotros. Lo único que necesitas decidir es el nombre; nosotros nos encargamos del resto.",
     category: "diseno-web",
   },
   {
     question: "¿Qué pasa si necesito cambios después de la entrega?",
     answer:
-      "Incluimos un período de ajustes post-entrega para corregir detalles del proyecto. Después de ese período, acosejamos realizar mantenimiento trimestral al sitio web. Para cambios puntuales según los necesites la tarifa se acuerda segun la cantidad de horas que requiere el trabajo. Todo queda establecido en el contrato desde el inicio — sin cobros sorpresa.",
+      "Incluimos un período de ajustes posterior a la entrega para corregir detalles del proyecto. Después de ese período, aconsejamos realizar mantenimiento trimestral al sitio web. Para cambios puntuales según los necesites la tarifa se acuerda según la cantidad de horas que requiere el trabajo. Todo queda establecido en el contrato desde el inicio, sin cobros sorpresa.",
     category: "diseno-web",
   },
 ];
@@ -112,7 +112,7 @@ export const publicidadDigitalFAQs: FAQItem[] = [
   {
     question: "¿Cuánto presupuesto mínimo necesito para Google Ads o Facebook Ads?",
     answer:
-      "Recomendamos un presupuesto mínimo de inversión en pauta de $500.000 COP mensuales para Google Ads y $300.000 COP para Facebook e Instagram Ads. Ese presupuesto va directo a la plataforma — es independiente de nuestra tarifa de gestión.",
+      "Recomendamos un presupuesto mínimo de inversión en pauta de $500.000 COP mensuales para Google Ads y $300.000 COP para Facebook e Instagram Ads. Ese presupuesto va directo a la plataforma y es independiente de nuestra tarifa de gestión.",
     category: "publicidad-digital",
   },
   {
@@ -130,7 +130,7 @@ export const publicidadDigitalFAQs: FAQItem[] = [
   {
     question: "¿Cómo sé si mis campañas están funcionando?",
     answer:
-      "Cada mes recibes un reporte claro con las métricas que importan: clics, costo por clic, conversiones, costo por conversión y ROAS (retorno sobre inversión publicitaria). No reportes llenos de datos sin contexto — te explicamos qué significa cada número y qué vamos a ajustar el siguiente mes.",
+      "Cada mes recibes un reporte claro con las métricas que importan: clics, costo por clic, conversiones, costo por conversión y ROAS (retorno sobre inversión publicitaria). No reportes llenos de datos sin contexto: te explicamos qué significa cada número y qué vamos a ajustar el siguiente mes.",
     category: "publicidad-digital",
   },
   {
