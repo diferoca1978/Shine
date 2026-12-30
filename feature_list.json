@@ -493,6 +493,23 @@
         "`pnpm build` passes (the SEO gate reports 0 errors) and `pnpm check` reports 0 errors."
       ],
       "nota": "Replaces the em dash quoted in acceptance item 3 of fix-faq-basico-page-count with a comma. The `**` around the questions in marca-personal-ai.md is Markdown bold and is not visible on the page; it does show in the raw Markdown of /llms/marca-personal-ai.txt and /llms-full.txt. Out: dashes outside the FAQs."
+    },
+    {
+      "id": "remove-cwv-claim-bio",
+      "status": "done",
+      "builders": [],
+      "source": "Repo owner's request of 2026-12-24: remove the text `pasa los Core Web Vitals` wherever it appears on the site. On dev @ 8720c9a it appears once: Diego's `longBio` in src/config/authors.ts:63, shown on /nosotros/. The same day the owner also decided to delete the benefit `Pasan los Core Web Vitals de Google sin ajustes posteriores.` from the web design service (src/config/services.ts:53), because it makes the same claim, and the benefit `Son administrables por ti, sin necesitar un técnico para cada cambio.` (src/config/services.ts:56), because the client cannot manage the sites Shine builds. For the same reason the owner asked to remove that claim from the post src/content/blog/astro-vs-wordpress-web-estatica.md: the paragraph at line 46 and the section at lines 141-161. The owner also asked to set the post's update date, which it did not have.",
+      "acceptance": [
+        "After `pnpm build`, neither `pasa los Core Web Vitals` nor `Pasan los Core Web Vitals` appears in any file under src/, public/ or dist/.",
+        "Diego's bio on dist/nosotros/index.html contains `Cada sitio que construye alcanza puntajes de 90 a 100 en Google PageSpeed`. The rest of the bio is unchanged.",
+        "`Son administrables por ti, sin necesitar un técnico para cada cambio.` appears in no file under src/, public/ or dist/.",
+        "The benefits list of the web design service keeps its other 3 items, unchanged and in the same order, in dist/servicios/diseno-web-estrategico/index.html and dist/llms/servicios/diseno-web-estrategico.txt.",
+        "dist/blog/astro-vs-wordpress-web-estatica/index.html, dist/llms/astro-vs-wordpress-web-estatica.txt and dist/llms-full.txt contain neither `renunciar a una web administrable` nor the section `¿Puede una web Astro ser administrable sin usar WordPress?` (heading, table of contents entry, text or table). Apart from the added `modifiedDate` line, `git diff` on the post shows only deletions, and its other headings keep their text and order.",
+        "The post's frontmatter has `modifiedDate: 2026-12-24` and keeps `pubDate: 2026-10-01`. In dist/blog/astro-vs-wordpress-web-estatica/index.html the page shows `Actualizado:` with 24 December 2026, and the BlogPosting node has `dateModified` 2026-12-24 and `datePublished` 2026-10-01.",
+        "`git diff` touches only src/config/authors.ts, src/config/services.ts, src/content/blog/astro-vs-wordpress-web-estatica.md and feature_list.json.",
+        "`pnpm build` passes (the SEO gate reports 0 errors) and `pnpm check` reports 0 errors."
+      ],
+      "nota": "The sentence is reworded only as much as needed to stay grammatical; the PageSpeed figure does not change. Out: the blog posts that explain what Core Web Vitals are, the `Edición` row of the comparison table in astro-vs-wordpress-web-estatica.md (it describes Astro in general), and the online store texts, where the client does manage the store through Tienda Nube."
     }
   ]
 }
