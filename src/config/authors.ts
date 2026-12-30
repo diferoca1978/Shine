@@ -60,7 +60,7 @@ export const AUTHORS: Author[] = [
     role: "Co-fundador & Desarrollador Web",
     bio: "Desarrollador web especializado en crear sitios de alto rendimiento con tecnologías modernas. Enfocado en experiencia de usuario y optimización para motores de búsqueda.",
     longBio:
-      "Diego se especializa en desarrollo web con Astro Framework y creación de tiendas online con Tienda Nube. Cada sitio que construye pasa los Core Web Vitals de Google con puntajes de 90 a 100 en PageSpeed — no como objetivo, sino como estándar mínimo. Sitios escalables, mantenibles y optimizados para el SEO.",
+      "Diego se especializa en desarrollo web con Astro Framework y creación de tiendas online con Tienda Nube. Cada sitio que construye alcanza puntajes de 90 a 100 en Google PageSpeed — no como objetivo, sino como estándar mínimo. Sitios escalables, mantenibles y optimizados para el SEO.",
     url: "/nosotros/",
     credentials: [
       "Desarrollo web con Astro",
