@@ -50,10 +50,8 @@ export const services: Service[] = [
     audienceIntro: "Este servicio es para ti si:",
     benefits: [
       "Cargan en menos de 1 segundo — PageSpeed 95 a 100 garantizado.",
-      "Pasan los Core Web Vitals de Google sin ajustes posteriores.",
       "No dependen de plugins que se rompen con cada actualización.",
-      "Tienen SEO técnico integrado desde el día uno.",
-      "Son administrables por ti, sin necesitar un técnico para cada cambio."
+      "Tienen SEO técnico integrado desde el día uno."
     ],
     checkMarks: [
       "No tienes web profesional o estás empezando de cero.",

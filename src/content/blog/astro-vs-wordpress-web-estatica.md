@@ -3,6 +3,7 @@ title: "Astro vs WordPress: ¿Web estática o CMS?"
 slug: astro-vs-wordpress-web-estatica
 description: "¿Tu web corporativa necesita WordPress? Comparamos Astro y WordPress en velocidad, seguridad, mantenimiento y flexibilidad para ayudarte a decidir."
 pubDate: 2026-10-01
+modifiedDate: 2026-12-24
 author: Diego Rodríguez
 image: "images/astrovswordPress.webp"
 imageAlt: "Desarrollo de una web estratégica con Astro Framework"
@@ -42,8 +43,6 @@ La diferencia no es que uno sea “moderno” y el otro “malo”. La pregunta 
 | Mantenimiento        | Dependencias, contenido y despliegue              | Core, tema, plugins, PHP y base de datos      |
 | Superficie de ataque | Menor en sitios estáticos                         | Mayor por panel, plugins y usuarios           |
 | Mejor escenario      | Webs corporativas, servicios, blogs y portafolios | Ecommerce, membresías y publicación frecuente |
-
-Elegir Astro no significa renunciar a una web administrable. Significa separar la experiencia que ve tu visitante de las herramientas internas que usas para actualizarla.
 
 ## ¿Por qué Astro suele ser más rápido que WordPress?
 
@@ -137,28 +136,6 @@ Para que una web sea citada por ChatGPT, Perplexity u otros motores de respuesta
 Necesitas publicar información útil, demostrar experiencia, mantener datos consistentes y responder preguntas reales de tu audiencia.
 
 Astro aporta una base técnica ligera. La autoridad se construye con contenido y experiencia verificable.
-
-## ¿Puede una web Astro ser administrable sin usar WordPress?
-
-Sí. Una web Astro puede conectarse a un CMS desacoplado, a una colección de contenido en Git o a un flujo de edición creado para las necesidades concretas del negocio. También puede incorporar automatizaciones o un agente de IA con guardarraíles para cambios sencillos. La ausencia de `wp-admin` no significa que cada ajuste deba depender de un desarrollador.
-
-La mejor forma de editar contenido depende de la frecuencia y del tipo de cambio.
-
-| Necesidad                         | Flujo razonable con Astro           |
-| --------------------------------- | ----------------------------------- |
-| Cambiar textos pocas veces al año | Repositorio y despliegue controlado |
-| Publicar artículos con frecuencia | CMS desacoplado conectado a Astro   |
-| Editar datos específicos          | Panel pequeño para esos campos      |
-| Solicitar cambios sencillos       | Agente de IA con permisos limitados |
-| Gestionar una tienda              | Plataforma especializada integrada  |
-
-La ventaja está en no instalar una plataforma completa para resolver una necesidad pequeña.
-
-Un flujo bien diseñado puede permitir que actualices un teléfono, una descripción o una imagen sin dar acceso a toda la infraestructura.
-
-También puede incluir revisión antes de publicar, historial de cambios y copias de seguridad.
-
-Así la tecnología se adapta a tu operación, en lugar de obligarte a aprender un panel lleno de opciones que nunca vas a usar.
 
 ## ¿En qué casos WordPress sigue siendo una buena decisión?
 
